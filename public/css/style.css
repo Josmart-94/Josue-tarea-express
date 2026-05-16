@@ -1,0 +1,8 @@
+h1{
+    color:rgb(84, 139, 87);
+}
+.products{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5em;
+}
