@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:pPr><w:pStyle w:val="code"/></w:pPr><w:r><w:t><![CDATA[classdef app2 < matlab.apps.AppBase
+
+    % Properties that correspond to app components
+    properties (Access = public)
+        UIFigure               matlab.ui.Figure
+        RegresarButton         matlab.ui.control.Button
+        Button_6               matlab.ui.control.Button
+        Button_5               matlab.ui.control.Button
+        raizButton             matlab.ui.control.Button
+        potenciaButton         matlab.ui.control.Button
+        Button_2               matlab.ui.control.Button
+        Button                 matlab.ui.control.Button
+        txtr1                  matlab.ui.control.NumericEditField
+        resultadoLabel         matlab.ui.control.Label
+        txtn2                  matlab.ui.control.NumericEditField
+        numero2EditFieldLabel  matlab.ui.control.Label
+        txtn1                  matlab.ui.control.NumericEditField
+        numero1EditFieldLabel  matlab.ui.control.Label
+    end
+
+    % Callbacks that handle component events
+    methods (Access = private)
+
+        % Button pushed function: Button
+        function ButtonPushed(app, event)
+            n1=app.txtn1.Value
+            n2=app.txtn2.Value
+            app.txtr1.Value=suma(n1,n2)
+        end
+
+        % Button pushed function: Button_2
+        function Button_2Pushed(app, event)
+             n1=app.txtn1.Value
+            n2=app.txtn2.Value
+            app.txtr1.Value=resta(n1,n2)
+        end
+
+        % Button pushed function: RegresarButton
+        function RegresarButtonPushed(app, event)
+             delete(app)
+            menu
+        end
+    end
+
+    % Component initialization
+    methods (Access = private)
+
+        % Create UIFigure and components
+        function createComponents(app)
+
+            % Create UIFigure and hide until all components are created
+            app.UIFigure = uifigure('Visible', 'off');
+            app.UIFigure.Position = [100 100 640 480];
+            app.UIFigure.Name = 'MATLAB App';
+
+            % Create numero1EditFieldLabel
+            app.numero1EditFieldLabel = uilabel(app.UIFigure);
+            app.numero1EditFieldLabel.HorizontalAlignment = 'right';
+            app.numero1EditFieldLabel.Position = [76 378 56 22];
+            app.numero1EditFieldLabel.Text = 'numero 1';
+
+            % Create txtn1
+            app.txtn1 = uieditfield(app.UIFigure, 'numeric');
+            app.txtn1.Position = [147 369 72 39];
+
+            % Create numero2EditFieldLabel
+            app.numero2EditFieldLabel = uilabel(app.UIFigure);
+            app.numero2EditFieldLabel.HorizontalAlignment = 'right';
+            app.numero2EditFieldLabel.Position = [75 317 56 22];
+            app.numero2EditFieldLabel.Text = 'numero 2';
+
+            % Create txtn2
+            app.txtn2 = uieditfield(app.UIFigure, 'numeric');
+            app.txtn2.Position = [146 303 73 50];
+
+            % Create resultadoLabel
+            app.resultadoLabel = uilabel(app.UIFigure);
+            app.resultadoLabel.HorizontalAlignment = 'right';
+            app.resultadoLabel.Position = [78 234 54 22];
+            app.resultadoLabel.Text = 'resultado';
+
+            % Create txtr1
+            app.txtr1 = uieditfield(app.UIFigure, 'numeric');
+            app.txtr1.Position = [147 218 72 53];
+
+            % Create Button
+            app.Button = uibutton(app.UIFigure, 'push');
+            app.Button.ButtonPushedFcn = createCallbackFcn(app, @ButtonPushed, true);
+            app.Button.Position = [78 154 88 33];
+            app.Button.Text = '+';
+
+            % Create Button_2
+            app.Button_2 = uibutton(app.UIFigure, 'push');
+            app.Button_2.ButtonPushedFcn = createCallbackFcn(app, @Button_2Pushed, true);
+            app.Button_2.Position = [191 154 88 33];
+            app.Button_2.Text = '-';
+
+            % Create potenciaButton
+            app.potenciaButton = uibutton(app.UIFigure, 'push');
+            app.potenciaButton.Position = [305 154 88 33];
+            app.potenciaButton.Text = 'potencia';
+
+            % Create raizButton
+            app.raizButton = uibutton(app.UIFigure, 'push');
+            app.raizButton.Position = [305 100 88 33];
+            app.raizButton.Text = 'raiz';
+
+            % Create Button_5
+            app.Button_5 = uibutton(app.UIFigure, 'push');
+            app.Button_5.Position = [78 100 88 33];
+            app.Button_5.Text = '/';
+
+            % Create Button_6
+            app.Button_6 = uibutton(app.UIFigure, 'push');
+            app.Button_6.Position = [191 100 88 33];
+            app.Button_6.Text = '*';
+
+            % Create RegresarButton
+            app.RegresarButton = uibutton(app.UIFigure, 'push');
+            app.RegresarButton.ButtonPushedFcn = createCallbackFcn(app, @RegresarButtonPushed, true);
+            app.RegresarButton.Position = [457 116 96 54];
+            app.RegresarButton.Text = 'Regresar';
+
+            % Show the figure after all components are created
+            app.UIFigure.Visible = 'on';
+        end
+    end
+
+    % App creation and deletion
+    methods (Access = public)
+
+        % Construct app
+        function app = app2
+
+            % Create UIFigure and components
+            createComponents(app)
+
+            % Register the app with App Designer
+            registerApp(app, app.UIFigure)
+
+            if nargout == 0
+                clear app
+            end
+        end
+
+        % Code that executes before app deletion
+        function delete(app)
+
+            % Delete UIFigure when app is deleted
+            delete(app.UIFigure)
+        end
+    end
+end]]></w:t></w:r></w:p></w:body></w:document>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:pPr><w:pStyle w:val="code"/></w:pPr><w:r><w:t><![CDATA[classdef menu < matlab.apps.AppBase
+
+    % Properties that correspond to app components
+    properties (Access = public)
+        UIFigure             matlab.ui.Figure
+        SALIRButton          matlab.ui.control.Button
+        calculadora33Button  matlab.ui.control.Button
+        calculadora22Button  matlab.ui.control.Button
+        calculadoraButton    matlab.ui.control.Button
+    end
+
+    % Callbacks that handle component events
+    methods (Access = private)
+
+        % Button pushed function: calculadoraButton
+        function calculadoraButtonPushed(app, event)
+          app2
+          app.UIFigure.Visible="off"
+        end
+
+        % Button pushed function: calculadora22Button
+        function calculadora22ButtonPushed(app, event)
+           app1
+            app.UIFigure.Visible="off"
+        end
+
+        % Button pushed function: calculadora33Button
+        function calculadora33ButtonPushed(app, event)
+            app1
+            
+        end
+
+        % Button pushed function: SALIRButton
+        function SALIRButtonPushed(app, event)
+            delete(app)
+        end
+    end
+
+    % Component initialization
+    methods (Access = private)
+
+        % Create UIFigure and components
+        function createComponents(app)
+
+            % Create UIFigure and hide until all components are created
+            app.UIFigure = uifigure('Visible', 'off');
+            app.UIFigure.Position = [100 100 640 480];
+            app.UIFigure.Name = 'MATLAB App';
+
+            % Create calculadoraButton
+            app.calculadoraButton = uibutton(app.UIFigure, 'push');
+            app.calculadoraButton.ButtonPushedFcn = createCallbackFcn(app, @calculadoraButtonPushed, true);
+            app.calculadoraButton.Position = [215 365 165 33];
+            app.calculadoraButton.Text = 'calculadora';
+
+            % Create calculadora22Button
+            app.calculadora22Button = uibutton(app.UIFigure, 'push');
+            app.calculadora22Button.ButtonPushedFcn = createCallbackFcn(app, @calculadora22ButtonPushed, true);
+            app.calculadora22Button.Position = [215 311 165 33];
+            app.calculadora22Button.Text = 'calculadora 2*2';
+
+            % Create calculadora33Button
+            app.calculadora33Button = uibutton(app.UIFigure, 'push');
+            app.calculadora33Button.ButtonPushedFcn = createCallbackFcn(app, @calculadora33ButtonPushed, true);
+            app.calculadora33Button.Position = [215 266 165 33];
+            app.calculadora33Button.Text = 'calculadora 3*3';
+
+            % Create SALIRButton
+            app.SALIRButton = uibutton(app.UIFigure, 'push');
+            app.SALIRButton.ButtonPushedFcn = createCallbackFcn(app, @SALIRButtonPushed, true);
+            app.SALIRButton.Position = [215 213 165 33];
+            app.SALIRButton.Text = 'SALIR ';
+
+            % Show the figure after all components are created
+            app.UIFigure.Visible = 'on';
+        end
+    end
+
+    % App creation and deletion
+    methods (Access = public)
+
+        % Construct app
+        function app = menu
+
+            % Create UIFigure and components
+            createComponents(app)
+
+            % Register the app with App Designer
+            registerApp(app, app.UIFigure)
+
+            if nargout == 0
+                clear app
+            end
+        end
+
+        % Code that executes before app deletion
+        function delete(app)
+
+            % Delete UIFigure when app is deleted
+            delete(app.UIFigure)
+        end
+    end
+end]]></w:t></w:r></w:p></w:body></w:document>
