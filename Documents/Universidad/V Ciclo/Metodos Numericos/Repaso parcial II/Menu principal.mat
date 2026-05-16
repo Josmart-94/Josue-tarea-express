@@ -1,0 +1,69 @@
+%  MENU PRINCIPAL
+
+opcion = 0;
+
+while opcion ~= 6
+    opcion = menu('MENU PRINCIPAL', ...
+        '1. Area y Perimetro del Rectangulo', ...
+        '2. Area del Circulo', ...
+        '3. Convertir Horas a Segundos', ...
+        '4. Convertir Metros a Pies', ...
+        '5. Convertir Libras a Kilogramos', ...
+        '6. Salir');
+
+    % ---- 1. RECTANGULO ----
+    if opcion == 1
+        datos = inputdlg({'Base:','Altura:'}, 'Rectangulo', 1);
+        if ~isempty(datos)
+            base   = str2double(datos{1});
+            altura = str2double(datos{2});
+            area      = base * altura;
+            perimetro = 2 * (base + altura);
+            msgbox(sprintf('Area      = %.4f\nPerimetro = %.4f', area, perimetro), ...
+                   'Resultado Rectangulo');
+        end
+
+    % ---- 2. CIRCULO ----
+    elseif opcion == 2
+        datos = inputdlg({'Radio:'}, 'Circulo', 1);
+        if ~isempty(datos)
+            radio = str2double(datos{1});
+            area  = pi * radio^2;
+            msgbox(sprintf('Area del circulo = %.4f', area), 'Resultado Circulo');
+        end
+
+    % ---- 3. HORAS A SEGUNDOS ----
+    elseif opcion == 3
+        datos = inputdlg({'Horas:'}, 'Horas a Segundos', 1);
+        if ~isempty(datos)
+            horas    = str2double(datos{1});
+            minutos  = horas * 60;
+            segundos = horas * 3600;
+            msgbox(sprintf('Minutos  = %.2f\nSegundos = %.2f', minutos, segundos), ...
+                   'Resultado Conversion');
+        end
+
+    % ---- 4. METROS A PIES ----
+    elseif opcion == 4
+        datos = inputdlg({'Metros:'}, 'Metros a Pies', 1);
+        if ~isempty(datos)
+            metros = str2double(datos{1});
+            pies   = metros * 3.28084;
+            msgbox(sprintf('Pies = %.4f ft', pies), 'Resultado Conversion');
+        end
+
+    % ---- 5. LIBRAS A KILOGRAMOS ----
+    elseif opcion == 5
+        datos = inputdlg({'Libras:'}, 'Libras a Kilogramos', 1);
+        if ~isempty(datos)
+            libras = str2double(datos{1});
+            kg     = libras * 0.453592;
+            msgbox(sprintf('Kilogramos = %.4f kg', kg), 'Resultado Conversion');
+        end
+
+    % ---- 6. SALIR ----
+    elseif opcion == 6
+        msgbox('Programa finalizado.', 'Salir');
+    end
+
+end

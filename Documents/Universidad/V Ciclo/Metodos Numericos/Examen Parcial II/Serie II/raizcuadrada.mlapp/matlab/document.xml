@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:pPr><w:pStyle w:val="code"/></w:pPr><w:r><w:t><![CDATA[classdef raizcuadrada < matlab.apps.AppBase
+
+    % Properties that correspond to app components
+    properties (Access = public)
+        UIFigure                       matlab.ui.Figure
+        RESULTADOEditField             matlab.ui.control.NumericEditField
+        RESULTADOEditFieldLabel        matlab.ui.control.Label
+        CALCULARButton                 matlab.ui.control.Button
+        INGRESAUNNUMEROEditField       matlab.ui.control.NumericEditField
+        INGRESAUNNUMEROEditFieldLabel  matlab.ui.control.Label
+        RAIZCUADRADALabel              matlab.ui.control.Label
+    end
+
+    % Callbacks that handle component events
+    methods (Access = private)
+
+        % Button pushed function: CALCULARButton
+        function CALCULARButtonPushed(app, event)
+            NUMERO = app.INGRESAUNNUMEROEditField.Value;
+
+RESULTADO = sqrt(NUMERO);
+
+app.RESULTADOEditField.Value = RESULTADO;
+        end
+    end
+
+    % Component initialization
+    methods (Access = private)
+
+        % Create UIFigure and components
+        function createComponents(app)
+
+            % Create UIFigure and hide until all components are created
+            app.UIFigure = uifigure('Visible', 'off');
+            app.UIFigure.Position = [100 100 640 480];
+            app.UIFigure.Name = 'MATLAB App';
+
+            % Create RAIZCUADRADALabel
+            app.RAIZCUADRADALabel = uilabel(app.UIFigure);
+            app.RAIZCUADRADALabel.HorizontalAlignment = 'center';
+            app.RAIZCUADRADALabel.FontSize = 24;
+            app.RAIZCUADRADALabel.FontWeight = 'bold';
+            app.RAIZCUADRADALabel.Position = [196 338 249 91];
+            app.RAIZCUADRADALabel.Text = 'RAIZ CUADRADA';
+
+            % Create INGRESAUNNUMEROEditFieldLabel
+            app.INGRESAUNNUMEROEditFieldLabel = uilabel(app.UIFigure);
+            app.INGRESAUNNUMEROEditFieldLabel.HorizontalAlignment = 'right';
+            app.INGRESAUNNUMEROEditFieldLabel.Position = [195 294 136 22];
+            app.INGRESAUNNUMEROEditFieldLabel.Text = 'INGRESA UN NUMERO';
+
+            % Create INGRESAUNNUMEROEditField
+            app.INGRESAUNNUMEROEditField = uieditfield(app.UIFigure, 'numeric');
+            app.INGRESAUNNUMEROEditField.Position = [346 270 99 69];
+
+            % Create CALCULARButton
+            app.CALCULARButton = uibutton(app.UIFigure, 'push');
+            app.CALCULARButton.ButtonPushedFcn = createCallbackFcn(app, @CALCULARButtonPushed, true);
+            app.CALCULARButton.Position = [224 207 194 34];
+            app.CALCULARButton.Text = 'CALCULAR';
+
+            % Create RESULTADOEditFieldLabel
+            app.RESULTADOEditFieldLabel = uilabel(app.UIFigure);
+            app.RESULTADOEditFieldLabel.HorizontalAlignment = 'right';
+            app.RESULTADOEditFieldLabel.Position = [175 138 77 22];
+            app.RESULTADOEditFieldLabel.Text = 'RESULTADO';
+
+            % Create RESULTADOEditField
+            app.RESULTADOEditField = uieditfield(app.UIFigure, 'numeric');
+            app.RESULTADOEditField.Position = [267 118 210 62];
+
+            % Show the figure after all components are created
+            app.UIFigure.Visible = 'on';
+        end
+    end
+
+    % App creation and deletion
+    methods (Access = public)
+
+        % Construct app
+        function app = raizcuadrada
+
+            % Create UIFigure and components
+            createComponents(app)
+
+            % Register the app with App Designer
+            registerApp(app, app.UIFigure)
+
+            if nargout == 0
+                clear app
+            end
+        end
+
+        % Code that executes before app deletion
+        function delete(app)
+
+            % Delete UIFigure when app is deleted
+            delete(app.UIFigure)
+        end
+    end
+end]]></w:t></w:r></w:p></w:body></w:document>

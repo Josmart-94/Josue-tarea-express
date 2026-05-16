@@ -1,0 +1,10 @@
+if opcion == 1
+        datos = inputdlg({'Base:','Altura:'}, 'Rectangulo', 1);
+        if ~isempty(datos)
+            base   = str2double(datos{1});
+            altura = str2double(datos{2});
+            area      = base * altura;
+            perimetro = 2 * (base + altura);
+            msgbox(sprintf('Area      = %.4f\nPerimetro = %.4f', area, perimetro), ...
+                   'Resultado Rectangulo');
+        end

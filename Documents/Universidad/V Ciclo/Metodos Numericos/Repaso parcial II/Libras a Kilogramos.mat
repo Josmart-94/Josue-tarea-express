@@ -1,0 +1,7 @@
+elseif opcion == 5
+        datos = inputdlg({'Libras:'}, 'Libras a Kilogramos', 1);
+        if ~isempty(datos)
+            libras = str2double(datos{1});
+            kg     = libras * 0.453592;
+            msgbox(sprintf('Kilogramos = %.4f kg', kg), 'Resultado Conversion');
+        end

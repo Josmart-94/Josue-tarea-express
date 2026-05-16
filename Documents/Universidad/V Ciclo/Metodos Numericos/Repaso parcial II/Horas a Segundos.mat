@@ -1,0 +1,9 @@
+elseif opcion == 3
+        datos = inputdlg({'Horas:'}, 'Horas a Segundos', 1);
+        if ~isempty(datos)
+            horas    = str2double(datos{1});
+            minutos  = horas * 60;
+            segundos = horas * 3600;
+            msgbox(sprintf('Minutos  = %.2f\nSegundos = %.2f', minutos, segundos), ...
+                   'Resultado Conversion');
+        end

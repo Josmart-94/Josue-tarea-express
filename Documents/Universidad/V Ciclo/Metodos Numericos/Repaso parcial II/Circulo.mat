@@ -1,0 +1,6 @@
+   datos = inputdlg({'Radio:'}, 'Circulo', 1);
+        if ~isempty(datos)
+            radio = str2double(datos{1});
+            area  = pi * radio^2;
+            msgbox(sprintf('Area del circulo = %.4f', area), 'Resultado Circulo');
+        end
